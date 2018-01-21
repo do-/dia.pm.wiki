@@ -1,0 +1,7 @@
+=Описание=
+
+Исполняет оператор DML с заданными аргументами.
+
+=Синопсис=
+
+ sql_do ('INSERT INTO my_table (id, name) VALUES (?, ?)', $id, $name);
