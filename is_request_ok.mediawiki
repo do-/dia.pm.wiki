@@ -1,0 +1,87 @@
+Данная процедура проверяет выполнение основных ограничений на HTTP-запрос и либо генерирует аварийный HTTP-ответ, либо устанавливает глобальные переменные [[%_REQUEST]] и [[%_COOKIE]] для дальнейшего использования.
+
+Таким образом, в норме процедура '''handler''' каждого Dia-приложения должна содержать ровно один вызов [[is_request_ok]]. Упрощённый вариант соответствующего фрагмента Config.pm выглядит так:
+
+<pre>
+#################################################################################
+
+sub handler {
+
+	is_request_ok (@_) and handle_valid_request ();	
+
+}
+
+#################################################################################
+
+sub handle_valid_request {
+
+	$_HEADERS -> header (Status => 200);
+
+	my $page = {success => \1};
+
+	eval {
+
+		$db = $preconf -> {_} -> {own_db} if $preconf -> {_} -> {own_db};
+		
+		sql_reconnect ();
+
+		check_session (); $_HEADERS -> header ('Status') eq 200 or return;
+
+		$page -> {content} = get_page_data () if $_REQUEST {type};
+
+	};
+	
+	if ($@) {
+	
+		$db -> {AutoCommit} or $db -> rollback ();
+	
+		$page -> {success} = \0;
+	
+		if ($@ =~ /^\#(.*?)\#\:/) {
+
+			$page -> {field}   = $1;
+			$page -> {message} = $'; $page -> {message} =~ s{ at .*}{}gsm;
+
+		}
+		else {
+
+			my $time = time;
+
+			my ($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime ($time);
+			
+			$page -> {id} = Digest::MD5::md5_hex ($$ . $@ . $time . rand ());
+
+			$page -> {dt} = sprintf ('%04d-%02d-%02d %02d:%02d:%02d.%03d', $year + 1900, $mon + 1, $mday, $hour, $min, $sec, 1000 * ($time - int $time));
+
+			warn "[$page->{dt} $$]\t$page->{id}\t$@\n";
+
+			$h -> {dt} =~ y{ }{T};
+			
+			$_HEADERS -> header (Status => 500);
+			
+		}
+	
+	}
+	else {
+
+		$db -> {AutoCommit} or $db -> commit ();
+
+	}
+	
+	if ($_REQUEST {__suicide}) {
+	
+		warn "[$$] \$_REQUEST{__suicide} is set; exiting\n";
+
+		sql_disconnect ();
+		
+		exit (0);
+	
+	}
+	else {
+
+		out_json $page;
+
+	}
+	
+}
+</pre>
