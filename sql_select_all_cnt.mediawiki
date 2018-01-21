@@ -26,24 +26,3 @@
   LIMIT
    ...
  EOS
-{{PHP}}
-==Синопсис (PHP)==
-
- $filter = '';
- $params = array ();
- 
- ...
- 
- list ($item [docs], $item [cnt]) = sql_select_all_cnt (<<<EOS
-  SELECT 
-   *
-  FROM 
-   docs
-  WHERE 
-   1=1
-   $filter
-  ORDER BY 
-   ...
-  LIMIT
-   ...
- EOS, $params, array (fake => 'docs'));
