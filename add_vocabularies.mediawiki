@@ -1,0 +1,24 @@
+=Описание=
+
+Одновременный вызов [[sql_select_vocabulary]] с несколькими наборами параметров.
+
+=Синопсис=
+
+ add_vocabularies ($data, 
+ 
+  'roles',
+ 
+  rubrics => {tree => 1},
+  
+  emploees => {
+   name   => 'users',
+   label  => "CONCAT(f, ' ', LEFT(i, 1), '. ', LEFT (o, 1), '.')",
+   filter => "id_role = 1",
+ # in     => '1, 2, 5',
+ # in     => [1, 2, 5],
+   in     => [[sql]] ('users_groups(id_user)' => [ [id_group => $_REQUEST {_id_group}] ]),
+ # not_in => [[sql]] ('users_groups(id_user)' => [ [id_group => $_REQUEST {_id_group}] ]),
+   order  => "dt_birth"
+  },
+  
+ );
