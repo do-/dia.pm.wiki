@@ -4,4 +4,4 @@
 
 =Синопсис=
 
-my $cnt = sql_select_scalar ('SELECT COUNT(*) FROM users WHERE fake = 0');
+ my $cnt = sql_select_scalar ('SELECT COUNT(*) FROM users WHERE fake = 0');
