@@ -1,0 +1,18 @@
+= Описание =
+
+Извлекает путь к текущей записи в иерархической (PRIOR parent = id) таблице.
+
+= Синопсис =
+
+ $data -> {path} = sql_select_path ('rubrics', $_REQUEST {id}, {
+ 
+  id_param => 'parent',
+  name     => 'label',
+ 
+  root     => {
+   type => 'my_objects',
+   name => 'All my objects',
+   id   => ""			
+  }
+ 
+ });
