@@ -3,7 +3,7 @@
 Одновременный вызов [[sql_select_vocabulary]] с несколькими наборами параметров.
 
 =Синопсис=
-
+<pre>
  add_vocabularies ($data, 
  
   'roles',
@@ -22,3 +22,4 @@
   },
   
  );
+</pre>
