@@ -1,0 +1,23 @@
+=Описание=
+
+Загрузка файла в BLOB-поле.
+
+=Синопсис=
+<pre>
+ sql_store_file (
+  {
+ 
+   id               => $id,
+   table            => 'doc_file',
+   type             => 'text/xml',
+   file_name        => 'xml.xml',
+   real_path        => $r -> document_root . "/i/upload/images/$item->{id}.txt",
+ 
+   type_column      => 'file_type',
+   file_name_column => 'file_name',
+   size_column      => 'file_size',
+   body_column      => 'file_body',
+ 
+  }
+ );
+</pre>
