@@ -1,0 +1,16 @@
+=Описание=
+
+Исполняет блок PL/SQL кода, с возможностью передачи как IN-, так и OUT-параметров.
+
+IN-параметры передаются как скаляры, OUT — как пары: ссылка на скалярную переменную + тип, длина или атрибуты (см. [http://search.cpan.org/~timb/DBI/DBI.pm#bind_param_inout bind_param_inout]).
+
+Реализовано только для Oracle.
+
+==Синопсис==
+
+ my $argument = ...;
+ my $result;
+ 
+ sql_execute_procedure ('BEGIN MYPROC (?, ?, ?) END', 0, $argument, (\$result => 4000));
+ 
+ if ($result ...
