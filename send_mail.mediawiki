@@ -1,0 +1,20 @@
+= Описание =
+
+Отправка сообщения по протоколу [https://tools.ietf.org/html/rfc5321 SMTP].
+
+= Синопсис =
+
+ 		send_mail ({
+ 			to           => ['foo@bar.com', 'baz@bar.com'],
+ 			subject      => 'Spam',
+ 			text         => 'You win!!!',
+ 		});		
+ 		
+ 		send_mail ({
+ 			to           => $id_user,
+ 			subject      => 'Notification',
+ 			text         => '<i>You</i> <b>win</b>',
+ 			content_type => 'text/html',
+ 			href         => "/?type=this_type&id=$_REQUEST{id}",
+ 		});
+</pre>
