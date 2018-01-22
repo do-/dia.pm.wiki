@@ -1,0 +1,11 @@
+Экземпляр объекта [http://search.cpan.org/~mlehmann/JSON-XS/XS.pm JSON::XS] или [http://search.cpan.org/~makamaka/JSON/lib/JSON/PP.pm JSON::PP] (в зависимости от того, что доступно в данной инсталляции).
+
+Он не нужен для базовой обработки HTTP-запросов (для этого есть [[is_request_ok]] и [[out_json]]), но может пригодиться при работе с внешними источниками данных, использующими этот формат: REST-сервисами и т. п.
+
+<pre>
+
+ my $text_to_store = $_JSON -> encode ($data);
+
+ my $data = $_JSON -> decode ($received_dump);
+
+</pre>
