@@ -2,11 +2,13 @@
 
 Вставляет в таблицу пакет записей за один вызов [http://search.cpan.org/~timb/DBI/DBI.pm#execute_array execute_array].
 
+Может быть инициирована по имени [[sql_do_insert]]: будет распознана по типу 2-го аргумента.
+
 =Синопсис=
 
 <pre>
 
- sql_do_insert (cells => [
+ sql_do_insert_all (cells => [
   {row => A, col => 1},
   {row => A, col => 2},
   {row => B, col => 1},
